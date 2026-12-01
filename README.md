@@ -1,78 +1,115 @@
-# React + TypeScript + Vite
+# Storybook React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Proyecto base de componentes reutilizables construido con **React**, **TypeScript**, **Vite** y **Storybook**. Incluye una aplicación de ejemplo y documentación interactiva para los componentes del proyecto.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20 o superior
+- npm 10 o superior
 
-## React Compiler
+## Instalación
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Clona el repositorio, entra en la carpeta del proyecto e instala las dependencias:
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Desarrollo
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Aplicación React
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Inicia el servidor de desarrollo de Vite:
 
+```bash
+npm run dev
 ```
+
+La aplicación estará disponible en la URL que muestre Vite, normalmente `http://localhost:5173`.
+
+### Storybook
+
+Inicia Storybook para explorar los componentes, sus variantes y sus controles:
+
+```bash
+npm run storybook
+```
+
+Storybook estará disponible normalmente en `http://localhost:6006`.
+
+## Scripts disponibles
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Inicia Vite en modo desarrollo con HMR. |
+| `npm run build` | Comprueba los tipos de TypeScript y genera el build de producción. |
+| `npm run preview` | Sirve localmente el build de producción. |
+| `npm run lint` | Ejecuta ESLint sobre el proyecto. |
+| `npm run storybook` | Inicia Storybook en el puerto `6006`. |
+| `npm run build-storybook` | Genera el build estático de Storybook. |
+
+## Componentes
+
+### `Button`
+
+Botón reutilizable que admite tres variantes visuales:
+
+- `primary`
+- `secondary`
+- `tertiary`
+
+Ejemplo:
+
+```tsx
+import Button from './components/Button'
+
+<Button type="primary">Guardar</Button>
+```
+
+Sus stories están en `src/components/Button/Button.stories.tsx`.
+
+### `Title`
+
+Título semántico que permite seleccionar el nivel de encabezado entre `h1` y `h6`:
+
+```tsx
+import Title from './components/Title/Title'
+
+<Title type="h2" text="Mi sección" />
+```
+
+Sus stories están en `src/components/Title/Title.stories.tsx` y tienen autodocumentación habilitada.
+
+## Estructura principal
+
+```text
+.storybook/       Configuración global de Storybook
+public/           Recursos públicos
+src/
+├── assets/       Imágenes y recursos de la aplicación
+├── components/   Componentes reutilizables y sus stories
+├── App.tsx       Aplicación de ejemplo
+├── App.css       Estilos de la aplicación
+└── main.tsx      Punto de entrada de React
+```
+
+## Calidad y build
+
+Antes de abrir un pull request, ejecuta las comprobaciones principales:
+
+```bash
+npm run lint
+npm run build
+npm run build-storybook
+```
+
+El proyecto usa TypeScript para el tipado, ESLint para el análisis estático y Storybook con los addons de accesibilidad, documentación y Vitest.
+
+## Tecnologías
+
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Storybook](https://storybook.js.org/)
+- [ESLint](https://eslint.org/)
+- [Vitest](https://vitest.dev/)
